@@ -34,7 +34,7 @@ BROWSER_HEADERS = {
 }
 _nse_session = None
 
-FIRECRAWL_URL = "https://api.firecrawl.dev/v1/scrape"
+FIRECRAWL_URL = "https://api.firecrawl.dev/v2/scrape"
 SCRAPEDO_URL = "https://api.scrape.do"
 # Muns Web Reader — exact schema to be confirmed at build time; kept as a best-effort backup.
 MUNS_WEB_READER_URL = "https://devde.muns.io/web/reader"
@@ -61,7 +61,7 @@ def _firecrawl(url):
         log.info("firecrawl: skipped — no FIRECRAWL_API_KEY")
         return None
     resp = http.post(FIRECRAWL_URL, headers={"Authorization": f"Bearer {key}"},
-                     json_body={"url": url, "formats": ["markdown", "links", "html"]},
+                     json_body={"url": url, "formats": ["markdown", "links", "html"], "maxAge": 0},
                      accept="application/json", label="firecrawl.scrape")
     data = resp.json().get("data", {})
     md, html = data.get("markdown", ""), data.get("html", "")
